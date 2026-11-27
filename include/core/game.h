@@ -3,6 +3,7 @@
 
 #include "raylib.h"
 #include "entities/player.h"
+#include "world/world.h"
 
 typedef enum {
  STATE_TITLE,
@@ -14,6 +15,7 @@ typedef enum {
 
 typedef struct {
     GameState state;
+    Camera2D camera;
     Player player;
     int screenWidth;
     int screenHeight;

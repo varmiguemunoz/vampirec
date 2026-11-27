@@ -1,0 +1,7 @@
+#ifndef VAMPIREC_WORLD_H
+#define VAMPIREC_WORLD_H
+
+#define WORLD_WIDTH 2000
+#define WORLD_HEIGHT 2000
+
+#endif

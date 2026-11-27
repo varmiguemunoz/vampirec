@@ -1,4 +1,5 @@
 #include "entities/player.h"
+#include "world/world.h"
 #include "raymath.h"
 
 void PlayerInit(Player *p, float x, float y) {
@@ -12,7 +13,7 @@ void PlayerInit(Player *p, float x, float y) {
     p->xpToNext = 100;
 }
 
-void PlayerUpdate(Player *p, float dt, int screenW, int screenH) {
+void PlayerUpdate(Player *p, float dt, int worldW, int worldH) {
     if (IsKeyDown(KEY_W) || IsKeyDown(KEY_UP)) {
         p->pos.y -= p->speed * dt;
     }
@@ -25,6 +26,9 @@ void PlayerUpdate(Player *p, float dt, int screenW, int screenH) {
     if (IsKeyDown(KEY_D) || IsKeyDown(KEY_RIGHT)) {
         p->pos.x += p->speed * dt;
     }
+
+    p->pos.x = Clamp(p->pos.x, 0, worldW - 40);
+    p->pos.y = Clamp(p->pos.y, 0, worldH - 40);
 }
 
 void PlayerDraw(const Player *p) {

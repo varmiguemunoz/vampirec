@@ -13,7 +13,7 @@ typedef struct {
 } Player;
 
 void PlayerInit(Player *p, float x, float y);
-void PlayerUpdate(Player *p, float dt, int screenW, int screenH);
+void PlayerUpdate(Player *p, float dt, int worldW, int worldH);
 void PlayerDraw(const Player *p);
 
 #endif
