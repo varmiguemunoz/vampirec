@@ -2,9 +2,14 @@
 #define VAMPIREC_GAME_H
 
 #include "raylib.h"
-#include "entities/player.h"
 #include "world/world.h"
+
+// Entities
+#include "entities/player.h"
 #include "entities/enemy.h"
+#include "entities/projectile.h"
+#include "entities/xp_gem.h"
+#include "entities/weapon.h"
 
 typedef enum {
  STATE_TITLE,
@@ -26,6 +31,10 @@ typedef struct {
     float spawnInterval;
     float iFrameTimer;
     int kills;
+
+    Projectile projectiles[MAX_PROJECTILES];
+    XpGem xpGems[MAX_XP_GEMS];
+    Weapon weapon;
 } Game;
 
 void GameInit(Game *g, int w, int h);

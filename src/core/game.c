@@ -1,7 +1,13 @@
 #include "core/game.h"
-#include "entities/player.h"
+
 #include "systems/spawn.h"
 #include "systems/collision.h"
+
+// Entities
+#include "entities/player.h"
+#include "entities/xp_gem.h"
+#include "entities/weapon.h"
+#include "entities/projectile.h"
 
 void GameInit(Game *g, int w, int h) {
     g->screenWidth = w;
@@ -15,27 +21,43 @@ void GameInit(Game *g, int w, int h) {
     g->camera.zoom = 1.0f;
     g->camera.rotation = 0.0f;
 
+    // ENEMY INIT
     for(int index = 0; index < MAX_ENEMIES; index++) g->enemies[index].active = false;
     g->spawnTimer = 0.0f;
     g->spawnInterval = 1.0f;
     g->iFrameTimer = 0.0f;
     g->kills = 0;
+
+    // PROJECTILES AND GEMS INIT
+    for(int i = 0; i < MAX_PROJECTILES; i++) g->projectiles[i].active = false;
+    for(int i = 0; i < MAX_XP_GEMS; i++) g->xpGems[i].active = false;
+    WeaponInit(&g->weapon);
 }
 
 void GameUpdate(Game *g, float dt) {
     if(g->state == STATE_PLAYING) {
         PlayerUpdate(&g->player, dt, g->screenWidth, g->screenHeight);
         SpawnUpdate(g->enemies, g->player.pos, dt, &g->spawnTimer, &g->spawnInterval);
+
         for(int i = 0; i < MAX_ENEMIES; i++){
             if(g->enemies[i].active) {
                 EnemyUpdate(&g->enemies[i], (Vector2){g->player.pos.x+20, g->player.pos.y+20}, dt);
             }
         }
+
+        WeaponUpdate(&g->weapon, g->projectiles, g->player.pos, g->enemies, dt);
+
+        for(int i = 0; i < MAX_PROJECTILES; i++) {
+            if(g->projectiles[i].active) ProjectileUpdate(&g->projectiles[i], dt);
+        }
+
         EnemySeparation(g->enemies);
         CollisionUpdate(g, dt);
 
         float halfW = g->screenWidth / 2.0f;
         float halfH = g->screenHeight / 2.0f;
+
+        // CAMERA: 2D Camera integration here
 
         g->camera.target.x = g->player.pos.x + 20.0f;
         g->camera.target.y = g->player.pos.y + 20.0f;
@@ -59,8 +81,15 @@ void GameDraw(const Game *g) {
     ClearBackground(RAYWHITE);
     BeginMode2D(g->camera);
         DrawRectangleLines(0, 0, WORLD_WIDTH, WORLD_HEIGHT, DARKGRAY);
-        for(int i = 0; i < MAX_ENEMIES; i++) if(g->enemies[i].active) EnemyDraw(&g->enemies[i]);
+        for(int i = 0; i < MAX_ENEMIES; i++) if(g->enemies[i].active) EnemyDraw(&g->enemies[i]); // Draw Enemies
         PlayerDraw(&g->player); //Movement the player with camera
+
+        // INIT GEMS AND PROJECTILE
+        for (int i = 0; i < MAX_XP_GEMS; i++)
+            if (g->xpGems[i].active) XpGemDraw(&g->xpGems[i]);
+
+        for (int i = 0; i < MAX_PROJECTILES; i++)
+            if (g->projectiles[i].active) ProjectileDraw(&g->projectiles[i]);
     EndMode2D();
     DrawText(TextFormat("HP: %d Kills: %d", g->player.hp, g->kills), 10, 10, 20, BLACK);
 }
