@@ -11,7 +11,7 @@ void EnemyInit(Enemy *e, Vector2 pos, float speed, int hp) {
 
 void EnemyUpdate(Enemy *e, Vector2 playerPos, float dt) {
     if (!e->active) return;
-    // Redirect enemy to player if out of bounds here is the issue!
+    // Redirect enemies to the player position
     float dx = playerPos.x - e->pos.x;
     float dy = playerPos.y - e->pos.y;
 

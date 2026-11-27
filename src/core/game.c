@@ -30,8 +30,9 @@ void GameUpdate(Game *g, float dt) {
             if(g->enemies[i].active) {
                 EnemyUpdate(&g->enemies[i], (Vector2){g->player.pos.x+20, g->player.pos.y+20}, dt);
             }
-            CollisionUpdate(g, dt);
         }
+        EnemySeparation(g->enemies);
+        CollisionUpdate(g, dt);
 
         float halfW = g->screenWidth / 2.0f;
         float halfH = g->screenHeight / 2.0f;
@@ -59,9 +60,9 @@ void GameDraw(const Game *g) {
     BeginMode2D(g->camera);
         DrawRectangleLines(0, 0, WORLD_WIDTH, WORLD_HEIGHT, DARKGRAY);
         for(int i = 0; i < MAX_ENEMIES; i++) if(g->enemies[i].active) EnemyDraw(&g->enemies[i]);
-        PlayerDraw(&g->player); //Finaly! screen movement with the player camera!
-        DrawText(TextFormat("pos: %.0f, %.0f", g->player.pos.x, g->player.pos.y), 40, 10, 20, BLACK);
+        PlayerDraw(&g->player); //Movement the player with camera
     EndMode2D();
+    DrawText(TextFormat("HP: %d Kills: %d", g->player.hp, g->kills), 10, 10, 20, BLACK);
 }
 
 void GameClose(Game *g) {}

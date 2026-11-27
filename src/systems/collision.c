@@ -23,3 +23,26 @@ void CollisionUpdate(Game *g, float dt) {
         }
     }
 }
+
+void EnemySeparation(Enemy enemies[]) {
+    for (int i = 0; i < MAX_ENEMIES; i++) {
+        if(!enemies[i].active) continue;
+        for(int j= i+1; j<MAX_ENEMIES; j++){
+            if(!enemies[j].active) continue;
+            float dx= enemies[j].pos.x - enemies[i].pos.x;
+             float dy= enemies[j].pos.y - enemies[i].pos.y;
+             float dist = sqrtf(dx*dx + dy*dy);
+             float minDist= 24.0f;
+             if(dist < minDist&&dist > 0.0f) {
+                 float overlap = (minDist -dist) * 0.5f;
+                 float nx = dx /dist;
+                 float ny = dy / dist;
+                 enemies[i].pos.x -= nx *  overlap;
+                 enemies[i].pos.y -=ny *overlap;
+                 enemies[j].pos.x += nx * overlap;
+                 enemies[j].pos.y += ny * overlap;
+             }
+
+        }
+    }
+}
