@@ -1,5 +1,7 @@
 #include "core/game.h"
 #include "entities/player.h"
+#include "systems/spawn.h"
+#include "systems/collision.h"
 
 void GameInit(Game *g, int w, int h) {
     g->screenWidth = w;
@@ -12,11 +14,24 @@ void GameInit(Game *g, int w, int h) {
     g->camera.offset = (Vector2) {w / 2.0f, h / 2.0f};
     g->camera.zoom = 1.0f;
     g->camera.rotation = 0.0f;
+
+    for(int index = 0; index < MAX_ENEMIES; index++) g->enemies[index].active = false;
+    g->spawnTimer = 0.0f;
+    g->spawnInterval = 1.0f;
+    g->iFrameTimer = 0.0f;
+    g->kills = 0;
 }
 
 void GameUpdate(Game *g, float dt) {
     if(g->state == STATE_PLAYING) {
         PlayerUpdate(&g->player, dt, g->screenWidth, g->screenHeight);
+        SpawnUpdate(g->enemies, g->player.pos, dt, &g->spawnTimer, &g->spawnInterval);
+        for(int i = 0; i < MAX_ENEMIES; i++){
+            if(g->enemies[i].active) {
+                EnemyUpdate(&g->enemies[i], (Vector2){g->player.pos.x+20, g->player.pos.y+20}, dt);
+            }
+            CollisionUpdate(g, dt);
+        }
 
         float halfW = g->screenWidth / 2.0f;
         float halfH = g->screenHeight / 2.0f;
@@ -43,6 +58,7 @@ void GameDraw(const Game *g) {
     ClearBackground(RAYWHITE);
     BeginMode2D(g->camera);
         DrawRectangleLines(0, 0, WORLD_WIDTH, WORLD_HEIGHT, DARKGRAY);
+        for(int i = 0; i < MAX_ENEMIES; i++) if(g->enemies[i].active) EnemyDraw(&g->enemies[i]);
         PlayerDraw(&g->player); //Finaly! screen movement with the player camera!
         DrawText(TextFormat("pos: %.0f, %.0f", g->player.pos.x, g->player.pos.y), 40, 10, 20, BLACK);
     EndMode2D();

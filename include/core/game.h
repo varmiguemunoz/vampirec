@@ -4,13 +4,14 @@
 #include "raylib.h"
 #include "entities/player.h"
 #include "world/world.h"
+#include "entities/enemy.h"
 
 typedef enum {
  STATE_TITLE,
  STATE_PLAYING,
  STATE_PAUSED,
  STATE_LEVELUP,
- STATE_GAME_OVER,
+ STATE_GAME_OVER
 } GameState;
 
 typedef struct {
@@ -19,6 +20,12 @@ typedef struct {
     Player player;
     int screenWidth;
     int screenHeight;
+
+    Enemy enemies[MAX_ENEMIES];
+    float spawnTimer;
+    float spawnInterval;
+    float iFrameTimer;
+    int kills;
 } Game;
 
 void GameInit(Game *g, int w, int h);
