@@ -5,7 +5,8 @@
 
 #define MAX_PROJECTILES 200
 
-typedef struct {
+typedef struct
+{
     Vector2 pos;
     Vector2 vel;
     float lifetime;
@@ -13,8 +14,8 @@ typedef struct {
     bool active;
 } Projectile;
 
-void ProjectileInit(Projectile *p, Vector2 pos, Vector2 vel, int damage, float lifetime);
-void ProjectileUpdate(Projectile *p, float dt);
-void ProjectileDraw(const Projectile *p);
+void ProjectileInit(Projectile* p, Vector2 pos, Vector2 vel, int damage, float lifetime);
+void ProjectileUpdate(Projectile* p, float dt);
+void ProjectileDraw(const Projectile* p);
 
 #endif

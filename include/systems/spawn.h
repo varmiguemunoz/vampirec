@@ -3,7 +3,6 @@
 
 #include "entities/enemy.h"
 
-void SpawnUpdate(Enemy enemies[], Vector2 playerPos,
-    float dt, float *timer, float *interval);
+void SpawnUpdate(Enemy enemies[], Vector2 playerPos, float dt, float* timer, float* interval);
 
 #endif

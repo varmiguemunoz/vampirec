@@ -17,8 +17,38 @@ add_executable(vampirec
     src/entities/projectile.c
     src/entities/weapon.c
     src/entities/xp_gem.c
+    src/systems/xp.c
 )
 
 target_include_directories(vampirec PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 target_link_libraries(vampirec PRIVATE raylib)
+
+# --- Code formatting (clang-format) ---
+find_program(CLANG_FORMAT_EXECUTABLE
+    NAMES clang-format clang-format-23 clang-format-22 clang-format-21
+    HINTS /opt/homebrew/bin /usr/local/bin /usr/bin
+)
+
+if(CLANG_FORMAT_EXECUTABLE)
+    file(GLOB_RECURSE VAMPIREC_FORMAT_SOURCES
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/*.c"
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/*.h"
+    )
+
+    add_custom_target(format
+        COMMAND ${CLANG_FORMAT_EXECUTABLE} -i ${VAMPIREC_FORMAT_SOURCES}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Formatting C sources with clang-format (${CLANG_FORMAT_EXECUTABLE})"
+        VERBATIM
+    )
+
+    add_custom_target(format-check
+        COMMAND ${CLANG_FORMAT_EXECUTABLE} --dry-run --Werror ${VAMPIREC_FORMAT_SOURCES}
+        WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+        COMMENT "Checking C sources formatting with clang-format"
+        VERBATIM
+    )
+else()
+    message(WARNING "clang-format not found: 'format' and 'format-check' targets will be unavailable. Install it (e.g. 'brew install clang-format').")
+endif()

@@ -1,7 +1,8 @@
-#include "raylib.h"
 #include "core/game.h"
+#include "raylib.h"
 
-int main(void) {
+int main(void)
+{
     const int w = 800, h = 450;
     InitWindow(w, h, "vampirec");
     SetTargetFPS(60);
@@ -9,7 +10,8 @@ int main(void) {
     Game game;
     GameInit(&game, w, h);
 
-    while (!WindowShouldClose()) {
+    while (!WindowShouldClose())
+    {
         float dt = GetFrameTime();
         GameUpdate(&game, dt);
 

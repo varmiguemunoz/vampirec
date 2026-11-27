@@ -5,7 +5,8 @@
 
 #define MAX_ENEMIES 500
 
-typedef struct {
+typedef struct
+{
     Vector2 pos;
     float speed;
     int hp;
@@ -13,8 +14,8 @@ typedef struct {
     bool active;
 } Enemy;
 
-void EnemyInit(Enemy *e, Vector2 pos, float speed, int hp);
-void EnemyUpdate(Enemy *e, Vector2 playerPos, float dt);
-void EnemyDraw(const Enemy *e);
+void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp);
+void EnemyUpdate(Enemy* e, Vector2 playerPos, float dt);
+void EnemyDraw(const Enemy* e);
 
 #endif

@@ -5,14 +5,15 @@
 
 #define MAX_XP_GEMS 500
 
-typedef struct {
+typedef struct
+{
     Vector2 pos;
     int value;
-    bool active
+    bool active;
 } XpGem;
 
-void XpGemInit(XpGem *g, Vector2 pos, int value);
-void XpGemUpdate(XpGem *g, Vector2 playerPos, float dt, float magnetRange);
-void XpGemDraw(const XpGem *g);
+void XpGemInit(XpGem* g, Vector2 pos, int value);
+void XpGemUpdate(XpGem* g, Vector2 playerPos, float dt, float magnetRange);
+void XpGemDraw(const XpGem* g);
 
 #endif

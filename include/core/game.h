@@ -5,21 +5,23 @@
 #include "world/world.h"
 
 // Entities
-#include "entities/player.h"
 #include "entities/enemy.h"
+#include "entities/player.h"
 #include "entities/projectile.h"
-#include "entities/xp_gem.h"
 #include "entities/weapon.h"
+#include "entities/xp_gem.h"
 
-typedef enum {
- STATE_TITLE,
- STATE_PLAYING,
- STATE_PAUSED,
- STATE_LEVELUP,
- STATE_GAME_OVER
+typedef enum
+{
+    STATE_TITLE,
+    STATE_PLAYING,
+    STATE_PAUSED,
+    STATE_LEVELUP,
+    STATE_GAME_OVER
 } GameState;
 
-typedef struct {
+typedef struct Game
+{
     GameState state;
     Camera2D camera;
     Player player;
@@ -37,9 +39,9 @@ typedef struct {
     Weapon weapon;
 } Game;
 
-void GameInit(Game *g, int w, int h);
-void GameUpdate(Game *g, float dt);
-void GameDraw(const Game *g);
-void GameClose(Game *g);
+void GameInit(Game* g, int w, int h);
+void GameUpdate(Game* g, float dt);
+void GameDraw(const Game* g);
+void GameClose(Game* g);
 
 #endif

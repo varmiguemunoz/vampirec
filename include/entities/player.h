@@ -3,7 +3,8 @@
 
 #include "raylib.h"
 
-typedef struct {
+typedef struct
+{
     Vector2 pos;
     float speed;
     int hp;
@@ -12,8 +13,8 @@ typedef struct {
     int xpToNext;
 } Player;
 
-void PlayerInit(Player *p, float x, float y);
-void PlayerUpdate(Player *p, float dt, int worldW, int worldH);
-void PlayerDraw(const Player *p);
+void PlayerInit(Player* p, float x, float y);
+void PlayerUpdate(Player* p, float dt, int worldW, int worldH);
+void PlayerDraw(const Player* p);
 
 #endif
