@@ -9,6 +9,10 @@ find_package(raylib REQUIRED)
 
 add_executable(vampirec
     src/main.c
+    src/core/game.c
+    src/entities/player.c
 )
+
+target_include_directories(vampirec PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 target_link_libraries(vampirec PRIVATE raylib)
