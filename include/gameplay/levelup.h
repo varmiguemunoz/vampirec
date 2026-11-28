@@ -16,6 +16,6 @@ typedef struct
 
 void LevelUpTrigger(LevelUpState* lu, Game* g);
 void LevelUpUpdate(LevelUpState* lu, Game* g);
-void LevelUpDraw(const LevelUpState* lu);
+void LevelUpDraw(const Game* g);
 
 #endif

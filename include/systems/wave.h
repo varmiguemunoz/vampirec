@@ -3,6 +3,6 @@
 
 #include "core/game.h"
 
-void WaveUpdate(Game *g, float dt);
+void WaveUpdate(Game* g, float dt);
 
 #endif

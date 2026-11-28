@@ -2,42 +2,22 @@
 
 #include "core/game.h"
 #include "entities/xp_gem.h"
+#include "raymath.h"
 
-#include <math.h>
+#define XP_MAGNET_RANGE 150.0f
 
 void XpGemsUpdate(Game* g, float dt)
 {
-  Vector2 playerCenter = {g->player.pos.x + 20.0f, g->player.pos.y + 20.0f};
-  ;
-
   for (int i = 0; i < MAX_XP_GEMS; i++)
   {
-    if (!g->xpGems[i].active)
+    XpGem* gem = &g->xpGems[i];
+    if (!gem->active)
       continue;
-    float dx = playerCenter.x - g->xpGems[i].pos.x;
-    float dy = playerCenter.y - g->xpGems[i].pos.y;
-    float dist = sqrtf(dx * dx + dy * dy);
-
-    if (dist < 150.0f && dist > 0.0f)
+    XpGemUpdate(gem, g->player.pos, dt, XP_MAGNET_RANGE);
+    if (Vector2Distance(g->player.pos, gem->pos) < PLAYER_RADIUS)
     {
-      float speed = 300.0f;
-      g->xpGems[i].pos.x += (dx / dist) * speed * dt;
-      g->xpGems[i].pos.y += (dy / dist) * speed * dt;
-    }
-  }
-
-  for (int i = 0; i < MAX_XP_GEMS; i++)
-  {
-    if (!g->xpGems[i].active)
-      continue;
-    float dx = playerCenter.x - g->xpGems[i].pos.x;
-    float dy = playerCenter.y - g->xpGems[i].pos.y;
-    float dist = sqrtf(dx * dx + dy * dy);
-
-    if (dist < 20.0f)
-    {
-      g->player.xp += g->xpGems[i].value;
-      g->xpGems[i].active = false;
+      g->player.xp += gem->value;
+      gem->active = false;
     }
   }
 }

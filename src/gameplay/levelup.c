@@ -3,6 +3,13 @@
 #include "core/game.h"
 #include "gameplay/upgrades.h"
 #include "raylib.h"
+#include "ui/ui.h"
+
+#define CARD_W 420
+#define CARD_H 76
+#define CARD_GAP 14
+#define CARD_TOP 120
+#define ICON_SCALE 3.0f
 
 static const Upgrade UPGRADE_POOL[UPG_COUNT] = {
     {UPG_DAMAGE, "Damage +", "+10 damage"},
@@ -23,6 +30,7 @@ void LevelUpTrigger(LevelUpState* lu, Game* g)
     int idx = GetRandomValue(0, UPG_COUNT - 1);
     if (used[idx])
       continue;
+    used[idx] = true;
     lu->choices[lu->count] = UPGRADE_POOL[idx];
     lu->count++;
   }
@@ -32,13 +40,9 @@ void LevelUpTrigger(LevelUpState* lu, Game* g)
 void LevelUpUpdate(LevelUpState* lu, Game* g)
 {
   if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W))
-  {
     lu->selected = (lu->selected - 1 + lu->count) % lu->count;
-  }
   if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S))
-  {
     lu->selected = (lu->selected + 1) % lu->count;
-  }
   if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_SPACE))
   {
     ApplyUpgrade(lu->choices[lu->selected].type, g);
@@ -50,15 +54,29 @@ void LevelUpUpdate(LevelUpState* lu, Game* g)
   }
 }
 
-void LevelUpDraw(const LevelUpState* lu)
+void LevelUpDraw(const Game* g)
 {
-  int cx = 400, cy = 250;
-  DrawText("LEVEL UP! Choose an upgrade:", cx - 150, cy - 80, 20, BLACK);
+  const LevelUpState* lu = &g->levelup;
+  Font f = g->assets.font;
+  float cx = g->screenWidth / 2.0f;
+  int x = (int)cx - CARD_W / 2;
+
+  UiDimScreen(g->screenWidth, g->screenHeight, 170);
+  UiTextCentered(f, "LEVEL UP", cx, 46, UI_FONT_MEDIUM, UI_GOLD);
+
   for (int i = 0; i < lu->count; i++)
   {
-    Color c = (i == lu->selected) ? RED : DARKGRAY;
-    DrawText(lu->choices[i].name, cx - 100, cy - 30 + i * 40, 20, c);
-    DrawText(lu->choices[i].desc, cx - 100, cy - 10 + i * 40, 14, GRAY);
+    bool active = i == lu->selected;
+    int y = CARD_TOP + i * (CARD_H + CARD_GAP);
+    DrawRectangle(x, y, CARD_W, CARD_H, active ? UI_PANEL_ACTIVE : UI_PANEL);
+    if (active)
+      DrawRectangleLinesEx((Rectangle){(float)x, (float)y, CARD_W, CARD_H}, 2.0f, UI_GOLD);
+
+    Texture2D icon = g->assets.upgradeIcons[lu->choices[i].type];
+    DrawTextureEx(icon, (Vector2){(float)x + 14, (float)y + 14}, 0.0f, ICON_SCALE, WHITE);
+    UiText(f, lu->choices[i].name, x + 80, y + 8, UI_FONT_SMALL, active ? UI_GOLD : UI_TEXT);
+    UiText(f, lu->choices[i].desc, x + 80, y + 38, UI_FONT_SMALL, UI_MUTED);
   }
-  DrawText("W/S to navigate, enter to confirm", cx - 150, cy - 120, 16, GRAY);
+
+  UiTextCentered(f, "W/S choose   ENTER confirm", cx, 404, UI_FONT_SMALL, UI_MUTED);
 }

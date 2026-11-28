@@ -1,25 +1,21 @@
 #include "ui/hud.h"
 
 #include "raylib.h"
+#include "ui/ui.h"
 
 void HudDraw(const Game* g)
 {
-    float hpRatio = (float)g->player.hp / (float)g->player.maxHp;
-    if (hpRatio < 0.0f) hpRatio = 0.0f;
-    if (hpRatio > 1.0f) hpRatio = 1.0f;
+  Font f = g->assets.font;
+  int w = g->screenWidth;
+  const Player* p = &g->player;
 
-    DrawRectangle(10, 10, 200, 20, (Color){ 60, 60, 60, 255 });
-    DrawRectangle(10, 10, (int)(200.0f * hpRatio), 20, RED);
-    DrawText(TextFormat("HP %d/%d", g->player.hp, g->player.maxHp), 14, 12, 16, WHITE);
+  UiBar(0, 0, w, 12, (float)p->xp / (float)p->xpToNext, UI_XP);
 
-    float xpRatio = (float)g->player.xp / (float)g->player.xpToNext;
-    if (xpRatio < 0.0f) xpRatio = 0.0f;
-    if (xpRatio > 1.0f) xpRatio = 1.0f;
+  UiBar(12, 20, 200, 28, (float)p->hp / (float)p->maxHp, UI_RED);
+  UiText(f, TextFormat("%d/%d", p->hp, p->maxHp), 22, 22, UI_FONT_SMALL, UI_TEXT);
 
-    DrawRectangle(10, 36, 200, 12, (Color){ 60, 60, 60, 255 });
-    DrawRectangle(10, 36, (int)(200.0f * xpRatio), 12, GOLD);
+  UiTextCentered(f, UiFormatTime(g->gameTime), w / 2.0f, 16, UI_FONT_MEDIUM, UI_TEXT);
 
-    DrawText(TextFormat("Time: %.0f", g->gameTime), 620, 10, 20, BLACK);
-    DrawText(TextFormat("Lv %d", g->player.level), 620, 34, 20, BLACK);
-    DrawText(TextFormat("Kills: %d", g->kills), 620, 58, 20, BLACK);
+  UiTextRight(f, TextFormat("LV %d", p->level), w - 12.0f, 18, UI_FONT_SMALL, UI_GOLD);
+  UiTextRight(f, TextFormat("Kills %d", g->kills), w - 12.0f, 46, UI_FONT_SMALL, UI_TEXT);
 }

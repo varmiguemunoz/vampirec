@@ -10,6 +10,8 @@ find_package(raylib REQUIRED)
 add_executable(vampirec
     src/main.c
     src/core/game.c
+    src/core/assets.c
+    src/core/sprite.c
     src/entities/player.c
     src/entities/enemy.c
     src/systems/collision.c
@@ -24,11 +26,22 @@ add_executable(vampirec
     src/gameplay/levelup.c
     src/entities/enemy_types.c
     src/systems/wave.c
+    src/systems/effects.c
+    src/ui/ui.c
 )
 
 target_include_directories(vampirec PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
-target_link_libraries(vampirec PRIVATE raylib)
+target_compile_options(vampirec PRIVATE -Wall -Wextra)
+
+target_link_libraries(vampirec PRIVATE raylib m)
+
+# Copy assets next to the executable; main.c changes to that directory at startup.
+add_custom_command(TARGET vampirec POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_CURRENT_SOURCE_DIR}/assets $<TARGET_FILE_DIR:vampirec>/assets
+    COMMENT "Copying assets"
+)
 
 # --- Code formatting (clang-format) ---
 find_program(CLANG_FORMAT_EXECUTABLE

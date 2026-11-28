@@ -4,6 +4,6 @@
 #include "core/game.h"
 
 void TitleUpdate(Game* g);
-void TitleDraw(void);
+void TitleDraw(const Game* g);
 
 #endif

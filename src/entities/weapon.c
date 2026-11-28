@@ -62,6 +62,5 @@ void WeaponUpdate(Weapon* w, Projectile projectiles[], Vector2 playerPos, Enemy 
     return;
 
   Vector2 vel = {dirX * w->projectileSpeed, dirY * w->projectileSpeed};
-  Vector2 playerCenter = {playerPos.x + 20.0f, playerPos.y + 20.0f};
-  ProjectileInit(&projectiles[slot], playerCenter, vel, w->damage, w->projectileLifetime);
+  ProjectileInit(&projectiles[slot], playerPos, vel, w->damage, w->projectileLifetime);
 }

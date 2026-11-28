@@ -3,7 +3,7 @@
 Proyecto de aprendizaje: construir un juego tipo Vampire Survivors en C puro usando raylib.
 El código lo escribe el usuario; este documento y el asistente solo guían, explican y revisan.
 
-> **Estado global:** en **M5 — XP, niveles y mejoras** (en progreso). Milestones anteriores completados.
+> **Estado global:** M0–M7 completos. **M8 — Pulido** en progreso (sprites, fuente y efectos hechos).
 
 ## 1. Estado actual del repo
 
@@ -157,12 +157,15 @@ Convenciones C del proyecto:
 
 ### M8 — Pulido (opcional) ⬜
 
-- [ ] Partículas.
+- [x] Sprites: `core/sprite` (frame por fila/tiempo, flip con ancho negativo), `core/assets` (carga/descarga única).
+- [x] Héroe animado (idle/walk/hit/death), 6 enemigos + jefe desde `ENEMY_TYPES`, cuchillo rotado, gemas por valor.
+- [x] Efectos one-shot (`systems/effects`): animación de muerte y chispa de impacto, sin estado "dying" en el pool de enemigos.
+- [x] Suelo con tiles (solo celdas visibles) y cámara en píxeles enteros.
+- [x] Fuente Departure Mono (base 14px, tamaños múltiplos de 14) y helpers `ui/ui`.
 - [ ] Screen shake.
 - [ ] Audio.
 - [ ] Múltiples armas.
 - [ ] Guardado de high score.
-- [ ] Sprites.
 
 ## 6. Mapa de conceptos C por milestone
 

@@ -1,6 +1,7 @@
 #ifndef VAMPIREC_GAME_H
 #define VAMPIREC_GAME_H
 
+#include "core/assets.h"
 #include "raylib.h"
 #include "world/world.h"
 
@@ -12,6 +13,7 @@
 #include "entities/weapon.h"
 #include "entities/xp_gem.h"
 #include "gameplay/levelup.h"
+#include "systems/effects.h"
 #include "systems/wave.h"
 
 typedef enum
@@ -26,19 +28,21 @@ typedef enum
 struct Game
 {
   GameState state;
+  bool quit;
   Camera2D camera;
   Player player;
   int screenWidth;
   int screenHeight;
+  Assets assets;
 
   Enemy enemies[MAX_ENEMIES];
   float spawnTimer;
   float spawnInterval;
-  float iFrameTimer;
   int kills;
 
   Projectile projectiles[MAX_PROJECTILES];
   XpGem xpGems[MAX_XP_GEMS];
+  Effect effects[MAX_EFFECTS];
   Weapon weapon;
 
   LevelUpState levelup;
@@ -46,7 +50,7 @@ struct Game
   float bossTimer;
 };
 
-void GameInit(Game* g, int w, int h);
+bool GameInit(Game* g, int w, int h);
 void GameReset(Game* g);
 void GameUpdate(Game* g, float dt);
 void GameDraw(const Game* g);

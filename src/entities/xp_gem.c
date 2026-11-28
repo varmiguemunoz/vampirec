@@ -1,6 +1,10 @@
 #include "entities/xp_gem.h"
 
+#include "core/sprite.h"
+
 #include <math.h>
+
+static const SpriteAnim ANIM_GEM = {0, 4, 6.0f};
 
 void XpGemInit(XpGem* g, Vector2 pos, int value)
 {
@@ -25,9 +29,20 @@ void XpGemUpdate(XpGem* g, Vector2 playerPos, float dt, float magnetRange)
   }
 }
 
-void XpGemDraw(const XpGem* g)
+int XpGemTier(int value)
+{
+  if (value < 20)
+    return 0;
+  if (value < 50)
+    return 1;
+  return 2;
+}
+
+void XpGemDraw(const XpGem* g, Texture2D sheet, float time)
 {
   if (!g->active)
     return;
-  DrawCircle((int)g->pos.x, (int)g->pos.y, 6, GOLD);
+  // Position-based offset desyncs the sparkle between gems.
+  Rectangle src = SpriteFrame(16, ANIM_GEM, time + g->pos.x * 0.013f, true, false);
+  SpriteDraw(sheet, src, g->pos, 2.0f, 0.0f, WHITE);
 }

@@ -1,33 +1,31 @@
 #include "systems/collision.h"
 
+#include "entities/enemy_types.h"
 #include "entities/xp_gem.h"
+#include "raymath.h"
+#include "systems/effects.h"
 
 #include <math.h>
 
-void CollisionUpdate(Game* g, float dt)
+static const SpriteAnim ANIM_HIT_SPARK = {0, 4, 12.0f};
+
+void CollisionUpdate(Game* g)
 {
-  if (g->iFrameTimer > 0.0f)
-    g->iFrameTimer -= dt;
+  Player* p = &g->player;
+  if (p->iFrames > 0.0f)
+    return;
 
-  float playerRadius = 20.0f;
-  float enemyRadius = 12.0f;
-
-  for (int index = 0; index < MAX_ENEMIES; index++)
+  for (int i = 0; i < MAX_ENEMIES; i++)
   {
-    if (!g->enemies[index].active)
+    const Enemy* e = &g->enemies[i];
+    if (!e->active)
       continue;
-
-    float px = g->player.pos.x + 20.0f;
-    float py = g->player.pos.y + 20.0f;
-
-    float dx = px - g->enemies[index].pos.x;
-    float dy = py - g->enemies[index].pos.y;
-    float dist = sqrtf(dx * dx + dy * dy);
-
-    if (dist < playerRadius + enemyRadius && g->iFrameTimer <= 0.0f)
+    float minDist = PLAYER_RADIUS + e->radius;
+    if (Vector2DistanceSqr(p->pos, e->pos) < minDist * minDist)
     {
-      g->player.hp -= 10;
-      g->iFrameTimer = 1.0f;
+      p->hp -= ENEMY_TYPES[e->type].damage;
+      p->iFrames = PLAYER_IFRAMES;
+      return;
     }
   }
 }
@@ -44,18 +42,38 @@ void EnemySeparation(Enemy enemies[])
         continue;
       float dx = enemies[j].pos.x - enemies[i].pos.x;
       float dy = enemies[j].pos.y - enemies[i].pos.y;
-      float dist = sqrtf(dx * dx + dy * dy);
-      float minDist = 24.0f;
-      if (dist < minDist && dist > 0.0f)
-      {
-        float overlap = (minDist - dist) * 0.5f;
-        float nx = dx / dist;
-        float ny = dy / dist;
-        enemies[i].pos.x -= nx * overlap;
-        enemies[i].pos.y -= ny * overlap;
-        enemies[j].pos.x += nx * overlap;
-        enemies[j].pos.y += ny * overlap;
-      }
+      float minDist = enemies[i].radius + enemies[j].radius;
+      float distSq = dx * dx + dy * dy;
+      // Squared check first: skips the sqrt for the vast majority of pairs.
+      if (distSq >= minDist * minDist || distSq == 0.0f)
+        continue;
+
+      float dist = sqrtf(distSq);
+      float overlap = (minDist - dist) * 0.5f;
+      float nx = dx / dist;
+      float ny = dy / dist;
+      enemies[i].pos.x -= nx * overlap;
+      enemies[i].pos.y -= ny * overlap;
+      enemies[j].pos.x += nx * overlap;
+      enemies[j].pos.y += ny * overlap;
+    }
+  }
+}
+
+static void KillEnemy(Game* g, Enemy* e)
+{
+  const EnemyType* t = &ENEMY_TYPES[e->type];
+  e->active = false;
+  g->kills++;
+  EffectSpawn(g->effects, g->assets.enemies[e->type], t->cell, t->death, e->pos, t->scale,
+              e->facingLeft);
+
+  for (int k = 0; k < MAX_XP_GEMS; k++)
+  {
+    if (!g->xpGems[k].active)
+    {
+      XpGemInit(&g->xpGems[k], e->pos, t->xp);
+      return;
     }
   }
 }
@@ -64,35 +82,26 @@ void ProjectileEnemyCollision(Game* g)
 {
   for (int i = 0; i < MAX_PROJECTILES; i++)
   {
-    if (!g->projectiles[i].active)
+    Projectile* p = &g->projectiles[i];
+    if (!p->active)
       continue;
     for (int j = 0; j < MAX_ENEMIES; j++)
     {
-      if (!g->enemies[j].active)
+      Enemy* e = &g->enemies[j];
+      if (!e->active)
         continue;
-      float dx = g->projectiles[i].pos.x - g->enemies[j].pos.x;
-      float dy = g->projectiles[i].pos.y - g->enemies[j].pos.y;
-      float dist = sqrtf(dx * dx + dy * dy);
+      float minDist = PROJECTILE_RADIUS + e->radius;
+      if (Vector2DistanceSqr(p->pos, e->pos) >= minDist * minDist)
+        continue;
 
-      if (dist < 12.0f + 6.0f)
-      {
-        g->enemies[j].hp -= g->projectiles[i].damage;
-        g->projectiles[i].active = false;
-        if (g->enemies[j].hp <= 0)
-        {
-          g->enemies[j].active = false;
-          g->kills++;
-          for (int k = 0; k < MAX_XP_GEMS; k++)
-          {
-            if (!g->xpGems[k].active)
-            {
-              XpGemInit(&g->xpGems[k], g->enemies[j].pos, 10);
-              break;
-            }
-          }
-        }
-        break;
-      }
+      e->hp -= p->damage;
+      p->active = false;
+      EffectSpawn(g->effects, g->assets.hitSpark, 16, ANIM_HIT_SPARK, p->pos, 2.0f, false);
+      if (e->hp <= 0)
+        KillEnemy(g, e);
+      else
+        e->hitTimer = ENEMY_HIT_TIME;
+      break;
     }
   }
 }

@@ -1,5 +1,5 @@
-#ifndef VAMPIREC_XP_HP
-#define VAMPIREC_XP_HP
+#ifndef VAMPIREC_XP_H
+#define VAMPIREC_XP_H
 
 #include "core/game.h"
 

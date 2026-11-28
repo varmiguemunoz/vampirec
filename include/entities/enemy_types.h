@@ -1,17 +1,37 @@
 #ifndef VAMPIREC_ENEMY_TYPES_H
 #define VAMPIREC_ENEMY_TYPES_H
 
-#include "entities/enemy.h"
+#include "core/sprite.h"
+
+typedef enum
+{
+  ENEMY_BAT,
+  ENEMY_SKELETON,
+  ENEMY_ZOMBIE,
+  ENEMY_GHOST,
+  ENEMY_GOBLIN,
+  ENEMY_GOLEM,
+  ENEMY_BOSS,
+  NUM_ENEMY_TYPES
+} EnemyKind;
 
 typedef struct
 {
+  const char* sprite;
+  int cell;
+  float scale;
+  SpriteAnim move;
+  SpriteAnim hit;
+  SpriteAnim death;
   float speed;
   int hp;
   float radius;
-  float weight;
+  int damage;
+  int xp;
+  float weight; // 0 = never picked by the normal spawner
+  float unlockTime;
 } EnemyType;
 
-#define NUM_ENEMY_TYPES 3
 extern const EnemyType ENEMY_TYPES[NUM_ENEMY_TYPES];
 
 #endif

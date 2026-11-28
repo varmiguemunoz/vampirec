@@ -4,6 +4,7 @@
 #include "raylib.h"
 
 #define MAX_XP_GEMS 500
+#define XP_GEM_TIERS 3
 
 typedef struct
 {
@@ -14,6 +15,7 @@ typedef struct
 
 void XpGemInit(XpGem* g, Vector2 pos, int value);
 void XpGemUpdate(XpGem* g, Vector2 playerPos, float dt, float magnetRange);
-void XpGemDraw(const XpGem* g);
+int XpGemTier(int value);
+void XpGemDraw(const XpGem* g, Texture2D sheet, float time);
 
 #endif

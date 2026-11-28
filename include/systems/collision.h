@@ -4,7 +4,7 @@
 #include "core/game.h"
 #include "entities/enemy.h"
 
-void CollisionUpdate(Game* g, float dt);
+void CollisionUpdate(Game* g);
 void EnemySeparation(Enemy enemies[]);
 void ProjectileEnemyCollision(Game* g);
 
