@@ -18,6 +18,8 @@ add_executable(vampirec
     src/entities/weapon.c
     src/entities/xp_gem.c
     src/systems/xp.c
+    src/gameplay/upgrades.c
+    src/gameplay/levelup.c
 )
 
 target_include_directories(vampirec PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

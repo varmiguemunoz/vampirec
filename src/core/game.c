@@ -17,6 +17,10 @@ void GameInit(Game* g, int w, int h)
     g->state = STATE_PLAYING;
 
     PlayerInit(&g->player, w / 2.0f, h / 2.0f);
+    g->player.level = 1;
+    g->player.xp = 0;
+    g->player.xpToNext = 10;
+    g->levelup.selected = 0;
 
     g->camera.target = (Vector2){g->player.pos.x + 20, g->player.pos.y + 20};
     g->camera.offset = (Vector2){w / 2.0f, h / 2.0f};
@@ -41,6 +45,10 @@ void GameInit(Game* g, int w, int h)
 
 void GameUpdate(Game* g, float dt)
 {
+    if (g->state == STATE_LEVELUP) {
+        LevelUpUpdate(&g->levelup, g);
+        return;
+    }
     if (g->state != STATE_PLAYING)
         return;
 
@@ -59,6 +67,11 @@ void GameUpdate(Game* g, float dt)
 
     ProjectileEnemyCollision(g);
     XpGemsUpdate(g, dt);
+
+    if(g->player.xp >= g->player.xpToNext) {
+        LevelUpTrigger(&g->levelup, g);
+    }
+
     EnemySeparation(g->enemies);
     CollisionUpdate(g, dt);
 
@@ -106,6 +119,9 @@ void GameDraw(const Game* g)
         if (g->projectiles[i].active)
             ProjectileDraw(&g->projectiles[i]);
     EndMode2D();
+    if(g->state == STATE_LEVELUP) {
+        LevelUpDraw(&g->levelup);
+    }
     DrawText(TextFormat("HP: %d Kills: %d", g->player.hp, g->kills), 10, 10, 20, BLACK);
 }
 

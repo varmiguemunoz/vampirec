@@ -10,6 +10,7 @@
 #include "entities/projectile.h"
 #include "entities/weapon.h"
 #include "entities/xp_gem.h"
+#include "gameplay/levelup.h"
 
 typedef enum
 {
@@ -20,7 +21,7 @@ typedef enum
     STATE_GAME_OVER
 } GameState;
 
-typedef struct Game
+struct Game
 {
     GameState state;
     Camera2D camera;
@@ -37,7 +38,9 @@ typedef struct Game
     Projectile projectiles[MAX_PROJECTILES];
     XpGem xpGems[MAX_XP_GEMS];
     Weapon weapon;
-} Game;
+
+    LevelUpState levelup;
+};
 
 void GameInit(Game* g, int w, int h);
 void GameUpdate(Game* g, float dt);

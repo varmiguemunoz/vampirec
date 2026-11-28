@@ -11,6 +11,7 @@ typedef struct
     int maxHp;
     int xp;
     int xpToNext;
+    int level;
 } Player;
 
 void PlayerInit(Player* p, float x, float y);

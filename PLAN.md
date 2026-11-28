@@ -3,20 +3,29 @@
 Proyecto de aprendizaje: construir un juego tipo Vampire Survivors en C puro usando raylib.
 El código lo escribe el usuario; este documento y el asistente solo guían, explican y revisan.
 
+> **Estado global:** en **M5 — XP, niveles y mejoras** (en progreso). Milestones anteriores completados.
+
 ## 1. Estado actual del repo
 
-- CMake + raylib 6.2 funcionando.
-- `src/main.c` con prototipo: jugador (cuadrado rojo) + una bala.
-- Carpetas `core/`, `entities/`, `gameplay/`, `systems/`, `ui/`, `world/` vacías en `include/` y `src/`.
-- `README.md` vacío. El repo NO es git todavía.
+- [x] CMake + raylib funcionando.
+- [x] `src/main.c` con loop principal.
+- [x] `core/game.h/c` con init/update/draw/close.
+- [x] `entities/player`, `enemy`, `projectile`, `xp_gem`, `weapon`.
+- [x] `systems/spawn`, `collision`.
+- [x] `world/world.h/c`.
+- [ ] Carpetas `gameplay/`, `ui/` aún sin implementar.
+- [x] `.gitignore` (`build/`).
+- [x] Repo git inicializado.
+- [x] `README.md` con build y formato.
+- [x] Formateador `clang-format` integrado (`cmake --build build --target format`).
 
 ## 2. Filosofía de trabajo
 
-1. Conceptos antes que código.
-2. Cada milestone termina con un juego jugable.
-3. Un commit por milestone (convencional: `feat: M3 enemies and collision`).
-4. Data-oriented en C: arrays de structs con tamaño máximo fijo + flag `active`. Sin `malloc`/`free` hasta M8.
-5. El usuario escribe el código; el asistente guía, revisa y explica.
+- [x] 1. Conceptos antes que código.
+- [x] 2. Cada milestone termina con un juego jugable.
+- [x] 3. Un commit por milestone (convencional: `feat: M3 enemies and collision`).
+- [x] 4. Data-oriented en C: arrays de structs con tamaño máximo fijo + flag `active`. Sin `malloc`/`free` hasta M8.
+- [x] 5. El usuario escribe el código; el asistente guía, revisa y explica.
 
 ## 3. Arquitectura (mapea a las carpetas)
 
@@ -39,83 +48,123 @@ vampirec/
 ├── README.md
 ├── .gitignore
 ├── PLAN.md
+├── .clang-format
 ├── include/
 │   ├── core/   {game.h, input.h}
-│   ├── entities/{player.h, enemy.h, projectile.h, xp_gem.h}
-│   ├── gameplay/{weapon.h, levelup.h, upgrades.h}
-│   ├── systems/ {spawn.h, collision.h, particles.h}
-│   ├── ui/     {hud.h, menu.h, gameover.h}
+│   ├── entities/{player.h, enemy.h, projectile.h, xp_gem.h, weapon.h}
+│   ├── gameplay/{levelup.h, upgrades.h}
+│   ├── systems/ {spawn.h, collision.h, particles.h, wave.h}
+│   ├── ui/     {hud.h, menu.h, gameover.h, title.h}
 │   └── world/  {world.h}
 └── src/
     └── (mirror de include, un .c por .h + main.c)
 ```
 
 Convenciones C del proyecto:
-- Header guard: `#ifndef VAMPIREC_PLAYER_H`.
-- En `.c`: propio `.h` primero, luego raylib, luego stdlib.
-- Structs en PascalCase; funciones `modulo_accion()` (ej. `player_update()`).
-- Constantes con `#define MAX_ENEMIES 500`.
-- C99 (ya configurado). Sin VLA para arrays grandes: tamaño fijo en header.
+- [x] Header guard: `#ifndef VAMPIREC_PLAYER_H`.
+- [x] En `.c`: propio `.h` primero, luego raylib, luego stdlib.
+- [x] Structs en PascalCase; funciones `modulo_accion()` (ej. `player_update()`).
+- [x] Constantes con `#define MAX_ENEMIES 500`.
+- [x] C99 (ya configurado). Sin VLA para arrays grandes: tamaño fijo en header.
 
 ## 5. Milestones
 
-### M0 — Proyecto base y build reproducible
-Objetivo: compilar y correr una ventana vacía con CMake.
-- Tareas: `.gitignore` (`build/`), `git init`, CMakeLists lista explícita de `.c`, README con build.
-- Conceptos C: unidades de traducción, headers vs source, `#include`, guards, compilación/enlazado, `argc`/`argv`.
-- Criterio: `cmake -S . -B build && cmake --build build && ./build/vampirec` abre 800x450 y cierra con ESC.
-- Pitfall: agregar `.c` nuevo y olvidarlo en CMakeLists → `undefined reference`.
+### M0 — Proyecto base y build reproducible ✅
 
-### M1 — Game loop, input y jugador
-Objetivo: cuadrado rojo que se mueve con WASD/flechas, no sale de pantalla.
-- Conceptos: delta time (`GetFrameTime()`), `struct Player`, `enum GameState`, `const`, `bool`.
-- Archivos: `core/game.h/c`, `entities/player.h/c`.
-- Estructura clave: `struct Player { Vector2 pos; float speed; int hp, maxHp; int level; int xp; }`.
-- Criterio: movimiento 4 dir + diagonal normalizada, clamp a bordes, 60 FPS.
-- Ejercicio: normalizar vector de movimiento con 2 teclas (`Vector2Normalize`).
+- [x] `.gitignore` (`build/`).
+- [x] `git init`.
+- [x] CMakeLists lista explícita de `.c`.
+- [x] README con build.
+- [x] Criterio: `cmake -S . -B build && cmake --build build && ./build/vampirec` abre 800x450 y cierra con ESC.
 
-### M2 — Mundo y cámara
-Objetivo: arena 2000x2000, cámara sigue al jugador.
-- Conceptos: coordenadas mundo vs pantalla, `Camera2D`, `BeginMode2D`/`EndMode2D`.
-- Archivos: `world/world.h/c`.
-- Criterio: jugador camina por el mundo, cámara lo centra, no se ve fuera del mapa.
-- Pitfall: dibujar HUD dentro de `BeginMode2D`.
+### M1 — Game loop, input y jugador ✅
 
-### M3 — Enemigos y colisiones
-Objetivo: enemigos spawnean en círculo, persiguen, contacto daña con i-frames.
-- Conceptos: object pool (`Enemy enemies[MAX_ENEMIES]` + `bool active`), spawn timer, `Vector2Distance`, colisión círculo-círculo, cooldown de daño.
-- Archivos: `entities/enemy.h/c`, `systems/spawn.h/c`, `systems/collision.h/c`.
-- Criterio: enemigos aparecen, caminan al jugador, al tocarlo baja HP con cooldown visible.
-- Pitfall: "borrar" del array desplazando → usar `active = false`.
+- [x] Delta time (`GetFrameTime()`).
+- [x] `struct Player`.
+- [x] `enum GameState`.
+- [x] `const`, `bool`.
+- [x] Movimiento 4 dir + diagonal normalizada.
+- [x] Clamp a bordes.
+- [x] 60 FPS.
+- [x] Archivos: `core/game.h/c`, `entities/player.h/c`.
 
-### M4 — Arma y proyectiles
-Objetivo: arma auto-dispara al enemigo más cercano, proyectiles impactan, enemigos mueren, dropean XP.
-- Conceptos: búsqueda del más cercano O(n), pool de proyectiles con `lifetime`, daño, gems pool, kills.
-- Archivos: `entities/projectile.h/c`, `entities/xp_gem.h/c`, `gameplay/weapon.h/c`.
-- Criterio: enemigos mueren, XP aparece, kill counter sube.
-- Pitfall: proyectiles que nunca se desactivan → pool lleno.
+### M2 — Mundo y cámara ✅
 
-### M5 — XP, niveles y mejoras
-Objetivo: recoger gems (magnet), subir nivel, pausa con 3 mejoras elegibles.
-- Conceptos: state machine (`PLAYING`/`LEVELUP`/`GAMEOVER`), magnet, curva XP, RNG, arrays de upgrades, input en menú.
-- Archivos: `gameplay/levelup.h/c`, `gameplay/upgrades.h/c`, `ui/menu.h/c`.
-- Criterio: al subir nivel pausa, elegís mejora que afecta stats, reanudás.
-- Pitfall: seguir actualizando lógica en `LEVELUP`.
+- [x] Arena 2000x2000.
+- [x] Cámara sigue al jugador (`Camera2D`).
+- [x] `BeginMode2D`/`EndMode2D`.
+- [x] No se ve fuera del mapa.
+- [x] HUD fuera de `BeginMode2D`.
+- [x] Archivos: `world/world.h/c`.
 
-### M6 — Oleadas y escalado
-Objetivo: timer de partida, spawn rate crece, tipos de enemigo, jefe ocasional.
-- Conceptos: tiempo de juego, tablas de datos (`struct EnemyType[]`), pesos de spawn, curva de dificultad.
-- Archivos: `systems/wave.h/c`, `entities/enemy_types.h`.
-- Criterio: a los 1/2/5/10 min aparecen nuevos enemigos.
+### M3 — Enemigos y colisiones ✅
 
-### M7 — HUD y flujo completo
-Objetivo: HP bar, XP bar, timer, nivel, kills; game over con stats y restart; pantalla título.
-- Conceptos: `DrawText`/`MeasureText`, layout, state machine completa, reset limpio.
-- Archivos: `ui/hud.h/c`, `ui/title.h/c`, `ui/gameover.h/c`.
-- Criterio: flujo título → juego → muerte → reinicio sin estado residual.
+- [x] Object pool (`Enemy enemies[MAX_ENEMIES]` + `active`).
+- [x] Spawn timer.
+- [x] `Vector2Distance`.
+- [x] Colisión círculo-círculo.
+- [x] Cooldown de daño (i-frames).
+- [x] Enemigos aparecen, caminan al jugador, al tocarlo baja HP.
+- [x] Archivos: `entities/enemy.h/c`, `systems/spawn.h/c`, `systems/collision.h/c`.
+- [x] Pitfall evitado: usar `active = false` en vez de desplazar.
 
-### M8 — Pulido (opcional)
-Partículas, screen shake, audio, múltiples armas, guardado de high score, sprites.
+### M4 — Arma y proyectiles ✅
+
+- [x] Búsqueda del más cercano O(n).
+- [x] Pool de proyectiles con `lifetime`.
+- [x] Daño y muerte de enemigos.
+- [x] Gems pool (XP).
+- [x] Kill counter.
+- [x] Enemigos mueren, XP aparece, kill counter sube.
+- [x] Archivos: `entities/projectile.h/c`, `entities/xp_gem.h/c`, `entities/weapon.h/c`.
+- [x] Pitfall evitado: proyectiles se desactivan (no llenan el pool).
+
+### M5 — XP, niveles y mejoras 🟡 (en progreso)
+
+- [ ] Recoger gems (magnet).
+- [ ] Subir nivel (curva XP).
+- [ ] Pausa con 3 mejoras elegibles.
+- [ ] State machine `PLAYING`/`LEVELUP`/`GAMEOVER`.
+- [ ] RNG para upgrades.
+- [ ] Input en menú de mejoras.
+- [ ] Archivos: `gameplay/levelup.h/c`, `gameplay/upgrades.h/c`, `ui/menu.h/c`.
+- [ ] Criterio: al subir nivel pausa, elegís mejora que afecta stats, reanudás.
+- [ ] Pitfall: no seguir actualizando lógica en `LEVELUP`.
+
+> En progreso en el repo: `XpGemsUpdate`, `ProjectileEnemyCollision` y `CollisionsUpdate` en `src/core/game.c`.
+
+### M6 — Oleadas y escalado ⬜
+
+- [ ] Timer de partida.
+- [ ] Spawn rate crece.
+- [ ] Tipos de enemigo.
+- [ ] Jefe ocasional.
+- [ ] Tiempo de juego.
+- [ ] Tablas de datos (`struct EnemyType[]`).
+- [ ] Pesos de spawn.
+- [ ] Curva de dificultad.
+- [ ] Archivos: `systems/wave.h/c`, `entities/enemy_types.h`.
+- [ ] Criterio: a los 1/2/5/10 min aparecen nuevos enemigos.
+
+### M7 — HUD y flujo completo ⬜
+
+- [ ] HP bar, XP bar, timer, nivel, kills.
+- [ ] Game over con stats y restart.
+- [ ] Pantalla título.
+- [ ] `DrawText`/`MeasureText`, layout.
+- [ ] State machine completa.
+- [ ] Reset limpio.
+- [ ] Archivos: `ui/hud.h/c`, `ui/title.h/c`, `ui/gameover.h/c`.
+- [ ] Criterio: flujo título → juego → muerte → reinicio sin estado residual.
+
+### M8 — Pulido (opcional) ⬜
+
+- [ ] Partículas.
+- [ ] Screen shake.
+- [ ] Audio.
+- [ ] Múltiples armas.
+- [ ] Guardado de high score.
+- [ ] Sprites.
 
 ## 6. Mapa de conceptos C por milestone
 
@@ -132,16 +181,9 @@ Partículas, screen shake, audio, múltiples armas, guardado de high score, spri
 
 ## 7. Ritmo sugerido
 
-- M0–M2: 1 sesión cada una.
-- M3–M4: 2 sesiones (pools + colisiones es donde más se aprende).
-- M5–M7: 1–2 sesiones.
-- M8: cuando te apetezca.
+- [ ] M0–M2: 1 sesión cada una. (completado)
+- [ ] M3–M4: 2 sesiones (pools + colisiones es donde más se aprende). (completado)
+- [ ] M5–M7: 1–2 sesiones.
+- [ ] M8: cuando te apetezca.
 
 Regla: no empieces M(n+1) hasta que M(n) corra y esté commiteado.
-
-## 8. Cómo vamos a trabajar
-
-- Cuando quieras arrancar un milestone, decís "vamos con Mx" y el asistente da: firmas, structs, pseudocódigo, conceptos C. Vos escribís.
-- Si hay error de compilación, pasás el error completo y se explica la causa.
-- Para revisar un archivo: "revisá player.c".
-- Si querés que el asistente escriba código, pedilo explícito: "escribime X".
