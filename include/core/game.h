@@ -47,6 +47,7 @@ struct Game
 };
 
 void GameInit(Game* g, int w, int h);
+void GameReset(Game* g);
 void GameUpdate(Game* g, float dt);
 void GameDraw(const Game* g);
 void GameClose(Game* g);

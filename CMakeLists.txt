@@ -17,6 +17,9 @@ add_executable(vampirec
     src/entities/weapon.c
     src/entities/xp_gem.c
     src/systems/xp.c
+    src/ui/hud.c
+    src/ui/title.c
+    src/ui/gameover.c
     src/gameplay/upgrades.c
     src/gameplay/levelup.c
     src/entities/enemy_types.c

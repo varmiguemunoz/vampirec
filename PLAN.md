@@ -133,27 +133,27 @@ Convenciones C del proyecto:
 
 ### M6 — Oleadas y escalado ⬜
 
-- [ ] Timer de partida.
-- [ ] Spawn rate crece.
-- [ ] Tipos de enemigo.
-- [ ] Jefe ocasional.
-- [ ] Tiempo de juego.
-- [ ] Tablas de datos (`struct EnemyType[]`).
-- [ ] Pesos de spawn.
-- [ ] Curva de dificultad.
-- [ ] Archivos: `systems/wave.h/c`, `entities/enemy_types.h`.
-- [ ] Criterio: a los 1/2/5/10 min aparecen nuevos enemigos.
+- [x] Timer de partida.
+- [x] Spawn rate crece.
+- [x] Tipos de enemigo.
+- [x] Jefe ocasional.
+- [x] Tiempo de juego.
+- [x] Tablas de datos (`struct EnemyType[]`).
+- [x] Pesos de spawn.
+- [x] Curva de dificultad.
+- [x] Archivos: `systems/wave.h/c`, `entities/enemy_types.h`.
+- [x] Criterio: a los 1/2/5/10 min aparecen nuevos enemigos.
 
 ### M7 — HUD y flujo completo ⬜
 
-- [ ] HP bar, XP bar, timer, nivel, kills.
-- [ ] Game over con stats y restart.
-- [ ] Pantalla título.
-- [ ] `DrawText`/`MeasureText`, layout.
-- [ ] State machine completa.
-- [ ] Reset limpio.
-- [ ] Archivos: `ui/hud.h/c`, `ui/title.h/c`, `ui/gameover.h/c`.
-- [ ] Criterio: flujo título → juego → muerte → reinicio sin estado residual.
+- [x] HP bar, XP bar, timer, nivel, kills.
+- [x] Game over con stats y restart.
+- [x] Pantalla título.
+- [x] `DrawText`/`MeasureText`, layout.
+- [x] State machine completa.
+- [x] Reset limpio.
+- [x] Archivos: `ui/hud.h/c`, `ui/title.h/c`, `ui/gameover.h/c`.
+- [x] Criterio: flujo título → juego → muerte → reinicio sin estado residual.
 
 ### M8 — Pulido (opcional) ⬜
 
