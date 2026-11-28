@@ -7,11 +7,11 @@
 
 void WeaponInit(Weapon* w)
 {
-  w->cooldown = 0.1f;
+  w->cooldown = 0.5f;
   w->timer = 0.0f;
-  w->damage = 70;
-  w->projectileSpeed = 400.0f;
-  w->projectileLifetime = 2.0f;
+  w->damage = 10;
+  w->projectileSpeed = 100.0f;
+  w->projectileLifetime = 1.0f;
 }
 
 void WeaponUpdate(Weapon* w, Projectile projectiles[], Vector2 playerPos, Enemy enemies[], float dt)
