@@ -7,11 +7,11 @@
 
 typedef struct
 {
-    Vector2 pos;
-    float speed;
-    int hp;
-    int maxhp;
-    bool active;
+  Vector2 pos;
+  float speed;
+  int hp;
+  int maxhp;
+  bool active;
 } Enemy;
 
 void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp);

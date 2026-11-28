@@ -14,32 +14,32 @@
 
 typedef enum
 {
-    STATE_TITLE,
-    STATE_PLAYING,
-    STATE_PAUSED,
-    STATE_LEVELUP,
-    STATE_GAME_OVER
+  STATE_TITLE,
+  STATE_PLAYING,
+  STATE_PAUSED,
+  STATE_LEVELUP,
+  STATE_GAME_OVER
 } GameState;
 
 struct Game
 {
-    GameState state;
-    Camera2D camera;
-    Player player;
-    int screenWidth;
-    int screenHeight;
+  GameState state;
+  Camera2D camera;
+  Player player;
+  int screenWidth;
+  int screenHeight;
 
-    Enemy enemies[MAX_ENEMIES];
-    float spawnTimer;
-    float spawnInterval;
-    float iFrameTimer;
-    int kills;
+  Enemy enemies[MAX_ENEMIES];
+  float spawnTimer;
+  float spawnInterval;
+  float iFrameTimer;
+  int kills;
 
-    Projectile projectiles[MAX_PROJECTILES];
-    XpGem xpGems[MAX_XP_GEMS];
-    Weapon weapon;
+  Projectile projectiles[MAX_PROJECTILES];
+  XpGem xpGems[MAX_XP_GEMS];
+  Weapon weapon;
 
-    LevelUpState levelup;
+  LevelUpState levelup;
 };
 
 void GameInit(Game* g, int w, int h);

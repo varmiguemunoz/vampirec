@@ -7,11 +7,11 @@
 
 typedef struct
 {
-    Vector2 pos;
-    Vector2 vel;
-    float lifetime;
-    int damage;
-    bool active;
+  Vector2 pos;
+  Vector2 vel;
+  float lifetime;
+  int damage;
+  bool active;
 } Projectile;
 
 void ProjectileInit(Projectile* p, Vector2 pos, Vector2 vel, int damage, float lifetime);

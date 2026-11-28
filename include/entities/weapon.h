@@ -7,11 +7,11 @@
 
 typedef struct
 {
-    float cooldown;
-    float timer;
-    int damage;
-    float projectileSpeed;
-    float projectileLifetime;
+  float cooldown;
+  float timer;
+  int damage;
+  float projectileSpeed;
+  float projectileLifetime;
 } Weapon;
 
 void WeaponInit(Weapon* w);

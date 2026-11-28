@@ -5,13 +5,13 @@
 
 typedef struct
 {
-    Vector2 pos;
-    float speed;
-    int hp;
-    int maxHp;
-    int xp;
-    int xpToNext;
-    int level;
+  Vector2 pos;
+  float speed;
+  int hp;
+  int maxHp;
+  int xp;
+  int xpToNext;
+  int level;
 } Player;
 
 void PlayerInit(Player* p, float x, float y);

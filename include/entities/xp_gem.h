@@ -7,9 +7,9 @@
 
 typedef struct
 {
-    Vector2 pos;
-    int value;
-    bool active;
+  Vector2 pos;
+  int value;
+  bool active;
 } XpGem;
 
 void XpGemInit(XpGem* g, Vector2 pos, int value);
