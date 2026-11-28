@@ -6,11 +6,13 @@
 
 // Entities
 #include "entities/enemy.h"
+#include "entities/enemy_types.h"
 #include "entities/player.h"
 #include "entities/projectile.h"
 #include "entities/weapon.h"
 #include "entities/xp_gem.h"
 #include "gameplay/levelup.h"
+#include "systems/wave.h"
 
 typedef enum
 {
@@ -40,6 +42,8 @@ struct Game
   Weapon weapon;
 
   LevelUpState levelup;
+  float gameTime;
+  float bossTimer;
 };
 
 void GameInit(Game* g, int w, int h);

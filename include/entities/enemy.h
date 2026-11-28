@@ -12,9 +12,10 @@ typedef struct
   int hp;
   int maxhp;
   bool active;
+  float radius;
 } Enemy;
 
-void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp);
+void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp, float radius);
 void EnemyUpdate(Enemy* e, Vector2 playerPos, float dt);
 void EnemyDraw(const Enemy* e);
 

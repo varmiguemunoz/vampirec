@@ -12,7 +12,6 @@ add_executable(vampirec
     src/core/game.c
     src/entities/player.c
     src/entities/enemy.c
-    src/systems/spawn.c
     src/systems/collision.c
     src/entities/projectile.c
     src/entities/weapon.c
@@ -20,6 +19,8 @@ add_executable(vampirec
     src/systems/xp.c
     src/gameplay/upgrades.c
     src/gameplay/levelup.c
+    src/entities/enemy_types.c
+    src/systems/wave.c
 )
 
 target_include_directories(vampirec PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)

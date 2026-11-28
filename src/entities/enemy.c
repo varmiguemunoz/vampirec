@@ -2,12 +2,13 @@
 
 #include <math.h>
 
-void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp)
+void EnemyInit(Enemy* e, Vector2 pos, float speed, int hp, float radius)
 {
   e->pos = pos;
-  e->speed = 180.0f;
-  e->hp = 100;
-  e->maxhp = 1000;
+  e->speed = speed;
+  e->hp = hp;
+  e->maxhp = hp;
+  e->radius = radius;
   e->active = true;
 }
 
@@ -31,5 +32,5 @@ void EnemyDraw(const Enemy* e)
 {
   if (!e->active)
     return;
-  DrawCircle((int)e->pos.x, (int)e->pos.y, 12, GREEN);
+  DrawCircle((int)e->pos.x, (int)e->pos.y, e->radius, BROWN);
 }

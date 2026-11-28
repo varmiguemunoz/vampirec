@@ -1,7 +1,6 @@
 #include "core/game.h"
 
 #include "systems/collision.h"
-#include "systems/spawn.h"
 #include "systems/xp.h"
 
 // Entities
@@ -15,6 +14,8 @@ void GameInit(Game* g, int w, int h)
   g->screenWidth = w;
   g->screenHeight = h;
   g->state = STATE_PLAYING;
+  g->gameTime = 0.0f;
+  g->bossTimer = 0.0f;
 
   PlayerInit(&g->player, w / 2.0f, h / 2.0f);
   g->player.level = 1;
@@ -54,7 +55,7 @@ void GameUpdate(Game* g, float dt)
     return;
 
   PlayerUpdate(&g->player, dt, g->screenWidth, g->screenHeight);
-  SpawnUpdate(g->enemies, g->player.pos, dt, &g->spawnTimer, &g->spawnInterval);
+  WaveUpdate(g, dt);
 
   for (int i = 0; i < MAX_ENEMIES; i++)
     if (g->enemies[i].active)
@@ -125,7 +126,8 @@ void GameDraw(const Game* g)
   {
     LevelUpDraw(&g->levelup);
   }
-  DrawText(TextFormat("HP: %d Kills: %d", g->player.hp, g->kills), 10, 10, 20, BLACK);
+  DrawText(TextFormat("HP: %d Kills: %d Time: %.0f", g->player.hp, g->kills, g->gameTime), 10, 10, 20,
+           BLACK);
 }
 
 void GameClose(Game* g) {}
