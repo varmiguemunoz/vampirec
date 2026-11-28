@@ -121,17 +121,15 @@ Convenciones C del proyecto:
 
 ### M5 — XP, niveles y mejoras 🟡 (en progreso)
 
-- [ ] Recoger gems (magnet).
-- [ ] Subir nivel (curva XP).
-- [ ] Pausa con 3 mejoras elegibles.
-- [ ] State machine `PLAYING`/`LEVELUP`/`GAMEOVER`.
-- [ ] RNG para upgrades.
-- [ ] Input en menú de mejoras.
-- [ ] Archivos: `gameplay/levelup.h/c`, `gameplay/upgrades.h/c`, `ui/menu.h/c`.
-- [ ] Criterio: al subir nivel pausa, elegís mejora que afecta stats, reanudás.
-- [ ] Pitfall: no seguir actualizando lógica en `LEVELUP`.
-
-> En progreso en el repo: `XpGemsUpdate`, `ProjectileEnemyCollision` y `CollisionsUpdate` en `src/core/game.c`.
+- [x] Recoger gems (magnet).
+- [x] Subir nivel (curva XP).
+- [x] Pausa con 3 mejoras elegibles.
+- [x] State machine `PLAYING`/`LEVELUP`/`GAMEOVER`.
+- [x] RNG para upgrades.
+- [x] Input en menú de mejoras.
+- [x] Archivos: `gameplay/levelup.h/c`, `gameplay/upgrades.h/c`, `ui/menu.h/c`.
+- [x] Criterio: al subir nivel pausa, elegís mejora que afecta stats, reanudás.
+- [x] Pitfall: no seguir actualizando lógica en `LEVELUP`.
 
 ### M6 — Oleadas y escalado ⬜
 
